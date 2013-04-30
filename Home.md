@@ -4,7 +4,7 @@ Caatinga is a command line backup program written in Python.
 
 ##How It Works
 
-When you backup your system, the entire file system is copied up and stored as a date/time stamped snapshot.  This allows several versions of your file system to exists and enables you to go back in time and restore previous versions of files.  When a backup is being made, the files that have not been changed since the previous backup are simply hard linked.  This causes backups to execute very quickly and consume a minimal amount of disk space.
+When you backup your system, the entire file system is copied and stored as a date/time stamped snapshot.  This allows several versions of your file system to exists and enables you to go back in time and restore previous versions of files.  When a backup is being made, the files that have not been changed since the previous backup are simply hard linked.  This causes backups to execute very quickly and consume a minimal amount of disk space.
 
 Backups are also organized by the systems hostname.  This allows for more than one system to use the same backup drive.
 
