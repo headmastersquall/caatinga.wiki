@@ -22,6 +22,12 @@ A configuration file called /etc/caatinga/caatinga.conf is used by the main exec
 
 **ignore:** If their is ever a file or directory you do not wish to backup, you may specify that here.  This option can appear as many times in the file as needed--once per file/directory to be ignored (eg. `ignore = /dev`).  Glob patterns may also be used to ignore a group of files or directories.
 
+**pre_hooks** Defines a directory that contains scrips to be executed prior to a backup.  Each executable script in this directory will be ran in alphabetical order.  In the event a script exits with a non zero exit status, any remaining scripts will not execute and the backup will terminate.
+
+**post_hooks** Defines a directory that contains scrips to be executed after a backup completes.  Each executable script in this directory will be ran in alphabetical order.  In the event a script exits with  a non zero exit status, any remaining scripts will not execute and the backup will terminate.
+
+Note: The pre_hooks and post_hooks options are available in case some setup and tear down requirements need to be met when performing a backup.  For example, an lvm snapshot needs to be made and destroyed, an SQL dump needs to run, the backup destination needs to be mounted and unmounted, etc...
+
 ## Further Reading
 Both caat and lscaat programs are very configurable and easy to use.  Their options are described in the following man pages and help options:
 
